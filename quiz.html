@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marvel Quiz Heroico</title>
+    <link rel="stylesheet" href="style/quiz.css">
+</head>
+<body>
+
+    <div class="quiz-container">
+        <div id="game-screen">
+            <h1>Marvel Quiz</h1>
+            <div class="progress" id="progress">Pergunta 1 de 5</div>
+            <div class="question" id="question">Carregando pergunta...</div>
+            <div class="options-container" id="options">
+              
+            </div>
+        </div>
+
+   
+       <div id="result-screen" class="result-container">
+    <h1>Fim de Jogo!</h1>
+    <h2>Sua pontuação foi:</h2>
+    <div class="score" id="score">0 / 0</div>
+    <p id="feedback-message" style="margin-bottom: 20px; color: #ccc;"></p>
+
+    <button class="btn restart-btn" onclick="restartQuiz()">
+        Jogar Novamente
+    </button>
+    <a href="escolher jogo.html">
+    <button class="btn" style="margin-top:10px;">
+        Voltar
+    </button></a>
+</div>
+    </div>
+
+    <script>
+        
+        const quizData = [
+    {
+        question: "Qual herói usa uma armadura de alta tecnologia vermelha e dourada?",
+        options: ["Homem de Ferro", "Capitão América"],
+        correct: 0
+    },
+    {
+        question: "Quem é o Deus do Trovão em Asgard?",
+        options: ["Loki", "Thor"],
+        correct: 1
+    },
+    {
+        question: "Qual é a identidade secreta do Homem-Aranha?",
+        options: ["Peter Parker", "Bruce Banner"],
+        correct: 0
+    },
+    {
+        question: "De que material é feito o escudo do Capitão América?",
+        options: ["Adamantium", "Vibranium"],
+        correct: 1
+    },
+    {
+        question: "Quem é o gigante verde que fica mais forte quanto mais bravo fica?",
+        options: ["Hulk", "Thanos"],
+        correct: 0
+    },
+    {
+        question: "Qual é o nome do martelo de Thor?",
+        options: ["Mjolnir", "Stormbreaker"],
+        correct: 0
+    },
+    {
+        question: "Quem é o principal vilão em Vingadores: Guerra Infinita?",
+        options: ["Ultron", "Thanos"],
+        correct: 1
+    },
+    {
+        question: "Qual heroína é conhecida como Viúva Negra?",
+        options: ["Natasha Romanoff", "Wanda Maximoff"],
+        correct: 0
+    },
+    {
+        question: "Qual é o reino de origem do Pantera Negra?",
+        options: ["Wakanda", "Sokovia"],
+        correct: 0
+    },
+    {
+        question: "Quem foi congelado durante décadas antes de acordar no futuro?",
+        options: ["Capitão América", "Homem de Ferro"],
+        correct: 0
+    }
+];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let acceptAnswers = true;
+
+        const questionElement = document.getElementById('question');
+        const optionsContainer = document.getElementById('options');
+        const progressElement = document.getElementById('progress');
+        const gameScreen = document.getElementById('game-screen');
+        const resultScreen = document.getElementById('result-screen');
+        const scoreElement = document.getElementById('score');
+        const feedbackMessage = document.getElementById('feedback-message');
+
+        function startQuiz() {
+            currentQuestionIndex = 0;
+            score = 0;
+            gameScreen.style.display = 'block';
+            resultScreen.style.display = 'none';
+            showQuestion();
+        }
+
+        function showQuestion() {
+            acceptAnswers = true;
+            const currentQuestion = quizData[currentQuestionIndex];
+            
+         
+            progressElement.innerText = `Pergunta ${currentQuestionIndex + 1} de ${quizData.length}`;
+            questionElement.innerText = currentQuestion.question;
+
+          
+            optionsContainer.innerHTML = '';
+
+           
+            currentQuestion.options.forEach((option, index) => {
+                const button = document.createElement('button');
+                button.innerText = option;
+                button.classList.add('btn');
+                button.addEventListener('click', () => selectOption(index, button));
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectOption(selectedIndex, selectedButton) {
+            if (!acceptAnswers) return;
+            acceptAnswers = false;
+
+            const currentQuestion = quizData[currentQuestionIndex];
+            const allButtons = optionsContainer.querySelectorAll('.btn');
+
+         
+            if (selectedIndex === currentQuestion.correct) {
+                selectedButton.classList.add('correct');
+                score++;
+            } else {
+                selectedButton.classList.add('wrong');
+              
+                allButtons[currentQuestion.correct].classList.add('correct');
+            }
+
+            setTimeout(() => {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            }, 1500);
+        }
+
+        function showResults() {
+            gameScreen.style.display = 'none';
+            resultScreen.style.display = 'block';
+            scoreElement.innerText = `${score} / ${quizData.length}`;
+
+         
+            if (score === quizData.length) {
+                feedbackMessage.innerText = "Incrível! Você tem o conhecimento de um verdadeiro Vingador!";
+            } else if (score >= quizData.length / 2) {
+                feedbackMessage.innerText = "Muito bom! Você conhece bem o universo Marvel.";
+            } else {
+                feedbackMessage.innerText = "Precisa ler mais quadrinhos ou maratonar os filmes!";
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        startQuiz();
+    </script>
+</body>
+</html>

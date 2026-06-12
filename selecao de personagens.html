@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style/style1.css">
+</head>
+    <header>
+        <div class="logo-header">
+            <img src="img/the-avengers-logo-png_seeklogo-199629.png" alt="Avengers" style="background-color: red;border-radius: 30px ; height: 80px; left: auto ;">
+        </div>
+
+        <nav>
+            <a href="escolher jogo.html">Início</a>
+            <a href="selecao de personagens.html">Personagens</a>
+            <a href="escolher jogo.html">Jogos</a>
+        </nav>
+    </header>
+<body>
+    <h1>Escolha seu personagem</h1>
+    <h2 class="heroi"></h2>
+    <div id="personagens">
+
+    <div class="card">
+        <img src="img/Hot_Toys_IM_MK_3_Transparent.webp" style="width: auto;">
+        <h3>Homem de Ferro</h3>
+        <button onclick="escolher('Homem de Ferro')">Escolher</button>
+    </div>
+
+    <div class="card">
+        <img src="img/Earth616_PeterParker_Render_NoiseRemoval.webp">
+        <h3>Homem-Aranha</h3>
+        <button onclick="escolher('Homem-Aranha')">Escolher</button>
+    </div>
+
+    <div class="card">
+        <img src="img/Hulk_(circa_2019).png">
+        <h3>Hulk</h3>
+        <button onclick="escolher('Hulk')">Escolher</button>
+    </div>
+
+    <div class="card">
+        <img src="img/Thor-PNG-Transparent-Image.png" alt="">
+        <h3>Thor</h3>
+        <button onclick="escolher('Thor')">Escolher</button>
+    </div>
+
+    <div class="card">
+        <img src="img/capitao-america2.webp" alt="">
+        <h3>Capitão America</h3>
+        <button onclick="escolher('Capitão America')">Escolher</button>
+    </div>
+
+</div>
+ <footer>
+        <div class="footer-content">
+            <p>© 2026 - Universo Marvel Games</p>
+            <p>Projeto desenvolvido por Gabriel.A Gabriel.S - SENAI</p>
+        </div>
+    </footer>
+
+
+
+
+    <script>
+         let personagem = localStorage.getItem("personagem");
+
+let emoji = "";
+
+if (personagem === "Homem de Ferro") {
+    emoji = "🤖";
+} 
+else if (personagem === "Homem-Aranha") {
+    emoji = "🕷️";
+} 
+else if (personagem === "Hulk") {
+    emoji = "💚";
+}else if (personagem === "Thor"){
+    emoji = "🔨";
+}else if (personagem === "Capitão America"){
+    emoji = "🛡️";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("heroi").innerText =
+    "Herói escolhido: " + emoji + " " + personagem;
+});
+
+function escolher(personagem){
+    localStorage.setItem("personagem", personagem);
+    window.location.href = "escolher jogo.html";
+}
+
+
+    </script>
+
+
+
+
+
+<script src="script.js"></script>
+</body>
+</html>

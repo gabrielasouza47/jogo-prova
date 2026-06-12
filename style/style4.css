@@ -1,0 +1,362 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* BODY - Fluxo em coluna para manter a estrutura organizada */
+body {
+    min-height: 100vh;
+    background: linear-gradient(
+        rgba(0,0,0,.85),
+        rgba(80,0,0,.90)
+    ),
+    url("../img/fundo-avengers.jpg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* HEADER - Fluído e adaptável */
+header {
+    width: 100%;
+    min-height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(0,0,0,.90);
+    border-bottom: 3px solid #ff0000;
+    box-shadow: 0 0 15px rgba(255,0,0,.5);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff0000;
+    text-shadow: 0 0 15px red;
+}
+
+/* ESPAÇO CENTRAL DO CONTEÚDO */
+.main-content {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* CONTAINER PRINCIPAL */
+#container-geral {
+    margin-top: 100px;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    gap: 30px;
+    background: rgba(0,0,0,.88);
+    border: 3px solid #ed1d24;
+    border-radius: 25px;
+    padding: 30px;
+    box-shadow:
+    0 0 20px rgba(255,0,0,.6),
+    0 0 60px rgba(255,0,0,.3);
+}
+
+/* PAINEL ESQUERDO */
+#central-forca {
+    flex: 2;
+    text-align: center;
+    width: 100%;
+}
+
+/* TITULO */
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 65px;
+    color: white;
+    letter-spacing: 3px;
+    text-shadow:
+    0 0 10px #ed1d24,
+    0 0 25px #ed1d24;
+    margin-bottom: 20px;
+}
+
+/* HERÓI */
+#heroi-escolhido {
+    display: inline-block;
+    padding: 12px 25px;
+    background: rgba(255,215,0,.10);
+    border: 2px solid gold;
+    border-radius: 40px;
+    color: gold;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+/* PAINEL DA IMAGEM */
+#painel-imagem {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(255,255,255,.04);
+    border: 2px solid #444;
+    border-radius: 20px;
+    margin-bottom: 30px;
+}
+
+#imagem-jogo {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    max-height: 300px;
+    object-fit: contain;
+    filter: drop-shadow(0 0 15px rgba(255,0,0,.6));
+}
+
+/* PALAVRA */
+#palavra-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.letra-slot {
+    width: 50px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 34px;
+    font-weight: bold;
+    color: white;
+    border-bottom: 4px solid gold;
+}
+
+/* MENSAGENS */
+#mensagens {
+    margin-top: 25px;
+}
+
+#mensagem-texto {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.msg-ganhou {
+    color: #00ff88;
+    text-shadow: 0 0 10px #00ff88, 0 0 20px #00ff88;
+}
+
+.msg-perdeu {
+    color: #ff4d4d;
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000;
+}
+
+/* PAINEL DIREITO */
+#painel-teclado {
+    flex: 1;
+    background: rgba(255,255,255,.04);
+    border: 2px solid #444;
+    border-radius: 20px;
+    padding: 20px;
+    width: 100%;
+}
+
+h3 {
+    color: white;
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+/* TECLADO */
+#teclado-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+}
+
+#teclado-container button {
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background: linear-gradient(45deg, #ed1d24, #7a0000);
+    transition: .3s;
+}
+
+#teclado-container button:hover:not(:disabled) {
+    transform: translateY(-3px);
+    background: linear-gradient(45deg, gold, #ffcc00);
+    color: black;
+    box-shadow: 0 0 15px gold;
+}
+
+#teclado-container button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+/* BOTÕES AUXILIARES */
+#btn-reiniciar {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #00c853, #009624);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: .3s;
+}
+
+#btn-reiniciar:hover {
+    transform: scale(1.05);
+}
+
+.button-voltar {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #ed1d24, #7a0000);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.button-voltar:hover {
+    background: linear-gradient(45deg, gold, #ffcc00);
+    color: black;
+    transform: scale(1.05);
+}
+
+/* FOOTER - Colado perfeitamente na base */
+footer {
+    width: 100%;
+    background: rgba(0,0,0,.95);
+    border-top: 4px solid #ff0000;
+    box-shadow: 0 -5px 20px rgba(255,0,0,.4);
+    padding: 30px 20px;
+    margin-top: 200px; /* Empurra o rodapé para o fim da tela */
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content p {
+    color: white;
+    margin: 5px 0;
+    font-size: 15px;
+}
+
+/* ==========================================================
+   REGRAS DE RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================== */
+
+@media (max-width: 950px) {
+    header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 20px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    #container-geral {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 48px;
+    }
+
+    #imagem-jogo {
+        max-width: 220px;
+        max-height: 220px;
+    }
+
+    #teclado-container {
+        grid-template-columns: repeat(6, 1fr); /* Mais colunas já que o painel ganha espaço horizontal */
+    }
+}
+
+@media (max-width: 600px) {
+    h1 {
+        font-size: 38px;
+    }
+
+    #heroi-escolhido {
+        font-size: 18px;
+        padding: 8px 18px;
+    }
+
+    #teclado-container {
+        grid-template-columns: repeat(4, 1fr); /* Reduz colunas para não esmagar as teclas */
+        gap: 6px;
+    }
+
+    #teclado-container button {
+        padding: 10px 5px;
+        font-size: 16px;
+    }
+
+    .letra-slot {
+        width: 38px;
+        height: 48px;
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 380px) {
+    #teclado-container {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .letra-slot {
+        width: 30px;
+        height: 40px;
+        font-size: 22px;
+    }
+}

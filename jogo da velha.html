@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jogo da Velha - Marvel Edition</title>
+<link rel="stylesheet" href="style/style_jogoVelha.css">
+
+</head>
+<body>
+    <header>
+        <div class="logo-header">
+            <img src="img/the-avengers-logo-png_seeklogo-199629.png" alt="Avengers" style="background-color: red;border-radius: 30px ; height: 80px; left: auto ;">
+        </div>
+
+        <nav>
+            <a href="escolher jogo.html">Início</a>
+            <a href="selecao de personagens.html">Personagens</a>
+            <a href="escolher jogo.html">Jogos</a>
+        </nav>
+    </header>
+<div class="container">
+    
+    <h1>Jogo da Velha</h1>
+    <div id="heroi">Carregando herói...</div>
+    <h2 id="status">Vez do Thanos (🟨)</h2>
+
+    <div class="tabuleiro">
+        <div class="celula" onclick="jogar(0)"></div>
+        <div class="celula" onclick="jogar(1)"></div>
+        <div class="celula" onclick="jogar(2)"></div>
+
+        <div class="celula" onclick="jogar(3)"></div>
+        <div class="celula" onclick="jogar(4)"></div>
+        <div class="celula" onclick="jogar(5)"></div>
+
+        <div class="celula" onclick="jogar(6)"></div>
+        <div class="celula" onclick="jogar(7)"></div>
+        <div class="celula" onclick="jogar(8)"></div>
+    </div>
+
+    <button onclick="reiniciar()">Reiniciar</button>
+    <br><br>
+    <a href="escolher jogo.html">
+        <button>Voltar</button>
+    </a>
+    
+</div>
+<footer>
+        <div class="footer-content">
+            <p>© 2026 - Universo Marvel Games</p>
+            <p>Projeto desenvolvido por Gabriel.A Gabriel.S - SENAI</p>
+        </div>
+    </footer>
+
+<script>
+let jogador = "X"; 
+let jogo = ["","","","","","","","",""];
+let fim = false;
+
+const celulas = document.querySelectorAll(".celula");
+const status = document.getElementById("status");
+
+
+const manoplaThanos = '<img src="img-transparente/png7.png" class="img-tabuleiro" alt="Manopla">';
+const marteloThor = '<img src="img/pngtree-thors-hammer-with-lightning-on-the-white-background-png-image_17481449.png" class="img-tabuleiro" alt="Thor">';
+
+function atualizarStatusTurno() {
+    if (jogador === "X") {
+        status.innerHTML = `Vez de: <span style="color: #c084fc">Thanos ${manoplaThanos}</span>`;
+    } else {
+        status.innerHTML = `Vez de: <span style="color: #60a5fa">Thor ${marteloThor}</span>`;
+    }
+}
+
+function jogar(posicao){
+    if(jogo[posicao] != "" || fim){
+        return;
+    }
+
+    jogo[posicao] = jogador;
+
+   
+    if (jogador === "X") {
+        celulas[posicao].innerHTML = manoplaThanos;
+        celulas[posicao].classList.add("thanos-style");
+    } else {
+        celulas[posicao].innerHTML = marteloThor;
+        celulas[posicao].classList.add("thor-style");
+    }
+
+    verificar();
+
+    if(!fim){
+        jogador = jogador == "X" ? "O" : "X";
+        atualizarStatusTurno();
+    }
+}
+
+function verificar(){
+    const vencer = [
+        [0,1,2], [3,4,5], [6,7,8],
+        [0,3,6], [1,4,7], [2,5,8],
+        [0,4,8], [2,4,6]
+    ];
+
+    for(let i = 0; i < vencer.length; i++){
+        let a = vencer[i][0];
+        let b = vencer[i][1];
+        let c = vencer[i][2];
+
+        if(jogo[a] != "" && jogo[a] == jogo[b] && jogo[a] == jogo[c]){
+            if (jogo[a] === "X") {
+                status.innerHTML = `🍇 <span style="color: #a855f7">Thanos venceu e estalou os dedos!</span>`;
+            } else {
+                status.innerHTML = `⚡ <span style="color: #3b82f6">Thor venceu com o poder do Trovão!</span>`;
+            }
+            fim = true;
+            destacarVencedor(vencer[i]);
+            return;
+        }
+    }
+
+    if(!jogo.includes("")){
+        status.innerHTML = "🤝 Empate no Universo Marvel!";
+        fim = true;
+    }
+}
+
+function destacarVencedor(linhaGanhadora) {
+    linhaGanhadora.forEach(pos => {
+        celulas[pos].style.borderColor = "#22c55e";
+        celulas[pos].style.boxShadow = "0 0 20px #22c55e";
+    });
+}
+
+function reiniciar(){
+    jogo = ["","","","","","","","",""];
+    fim = false;
+    jogador = "X";
+    atualizarStatusTurno();
+
+    for(let i = 0; i < celulas.length; i++){
+        celulas[i].innerHTML = "";
+        celulas[i].className = "celula"; // Reseta as classes de estilo
+        celulas[i].style.borderColor = "";
+        celulas[i].style.boxShadow = "";
+    }
+}
+</script>
+
+<script>
+let personagem = localStorage.getItem("personagem");
+let exibicaoHeroi = "";
+
+// Lógica alterada para renderizar tag HTML de imagem no caso do Homem-Aranha
+if (personagem === "Homem de Ferro") {
+    exibicaoHeroi = "🤖";
+} 
+else if (personagem === "Homem-Aranha") {
+    exibicaoHeroi = '<img src="png7.png" class="img-heroi" alt="Homem-Aranha">';
+} 
+else if (personagem === "Hulk") {
+    exibicaoHeroi = "💚";
+} else if (personagem === "Thor"){
+    exibicaoHeroi = "🔨";
+} else {
+    exibicaoHeroi = "❓";
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    // Usamos innerHTML para conseguir injetar a tag <img> corretamente
+    document.getElementById("heroi").innerHTML =
+    "Herói escolhido na sessão: " + exibicaoHeroi + " " + (personagem || "Nenhum");
+    atualizarStatusTurno(); 
+});
+
+function escolher(personagem){
+    localStorage.setItem("personagem", personagem);
+    window.location.href = "ecoler jogo.html";
+}
+</script>
+</body>
+</html>

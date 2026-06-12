@@ -1,0 +1,254 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap');
+
+/* RESET GLOBAL - Essencial para o Header e Footer colarem de ponta a ponta sem passar da tela */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', Arial, sans-serif;
+    background-color: #7e0000;
+    background-image: url(img/the-avengers-logo-png_seeklogo-199629.png);
+    color: white;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%;
+    background-attachment: fixed;
+    
+    min-height: 100vh; /* Ocupa exatamente a altura da tela do usuário */
+    display: flex;
+    flex-direction: column; /* Alinha em formato de coluna: Header topo, Jogo meio, Footer base */
+}
+
+/* HEADER - Ajustado para alinhar perfeitamente no topo sem passar da borda */
+header {
+    width: 100%;
+    min-height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(0,0,0,.90);
+    border-bottom: 3px solid #ff0000;
+    box-shadow: 0 0 15px rgba(255,0,0,.5);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff0000;
+    text-shadow: 0 0 15px red;
+}
+
+/* CONTAINER DO JOGO - Agora ele recebe as propriedades que centralizam o jogo no meio exato da tela */
+.container {
+    background-color: rgba(0, 0, 0, 0.75); 
+    backdrop-filter: blur(5px);
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    text-align: center;
+    width: 90%; /* Fluido para telas menores */
+    max-width: 400px; 
+    color: #eee;
+    
+    /* Centralização inteligente no meio da página */
+    margin: auto auto; 
+    margin-top: 50px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    text-shadow: 3px 3px 0px #000;
+}
+
+#heroi {
+    font-size: 1.1rem;
+    background: rgba(0, 0, 0, 0.6);
+    padding: 8px 20px;
+    border-radius: 20px;
+    border: 1px solid #ff0000;
+    display: inline-flex; 
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.img-heroi {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+#status {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+}
+
+/* Estilização do Tabuleiro */
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(3, 100px);
+    gap: 8px;
+    margin: 0 auto;
+    justify-content: center; /* Garante centralização interna */
+}
+
+.celula {
+    width: 100px;
+    height: 100px;
+    background-color: rgba(20, 20, 20, 0.85);
+    border: 2px solid #444;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    user-select: none;
+}
+
+.celula:hover {
+    background-color: rgba(40, 40, 40, 0.9);
+    border-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.6);
+    transform: scale(1.03);
+}
+
+.celula.thanos-style {
+    box-shadow: inset 0 0 15px rgba(168, 85, 247, 0.4);
+    border-color: #a855f7;
+}
+
+.celula.thor-style {
+    box-shadow: inset 0 0 15px rgba(59, 130, 246, 0.4);
+    border-color: #3b82f6;
+}
+
+/* Botões */
+button {
+    background-color: #111;
+    color: white;
+    border: 2px solid #ff0000;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+    letter-spacing: 1px;
+}
+
+button:hover {
+    background-color: #ff0000;
+    box-shadow: 0 0 15px #ff0000;
+    transform: scale(1.05);
+}
+
+/* FOOTER - Ajustado para colar na base perfeitamente sem criar barra de rolagem horizontal */
+footer {
+    margin-top: 50px;
+    width: 100%;
+    background: rgba(0,0,0,.95);
+    border-top: 4px solid #ff0000;
+    box-shadow: 0 -5px 20px rgba(255,0,0,.4);
+    padding: 30px 0;
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content p {
+    color: white;
+    margin: 5px 0;
+    font-size: 15px;
+}
+
+a {
+    text-decoration: none;
+}
+
+.img-tabuleiro {
+    width: 70px;      
+    height: 70px;
+    object-fit: contain;  
+}
+
+/* ==========================================================
+   REGRAS DE RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================== */
+
+/* Ajustes para Tablets e Celulares grandes */
+@media (max-width: 768px) {
+    body {
+        background-size: 70%; /* Aumenta a logo para aparecer melhor em telas estreitas */
+    }
+
+    header {
+        flex-direction: column; /* Alinha logo e nav um embaixo do outro */
+        padding: 15px 20px;
+        gap: 15px;
+        text-align: center;
+    }
+
+    nav {
+        gap: 20px;
+    }
+}
+
+/* Ajustes finos para Celulares normais e pequenos */
+@media (max-width: 480px) {
+    body {
+        background-size: 90%; /* Ajusta o tamanho da logo no fundo */
+    }
+
+    .container {
+        padding: 20px 15px; /* Reduz espaçamento interno do card do jogo */
+        margin-top: 30px;
+    }
+
+    h1 {
+        font-size: 1.8rem; /* Título um pouco menor para não quebrar linha bruscamente */
+    }
+
+    /* Encolhe proporcionalmente o tabuleiro para caber em telas muito finas */
+    .tabuleiro {
+        grid-template-columns: repeat(3, 85px);
+        gap: 6px;
+    }
+
+    .celula {
+        width: 85px;
+        height: 85px;
+        font-size: 35px;
+    }
+
+    .img-tabuleiro {
+        width: 55px;
+        height: 55px;
+    }
+}

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jogo da Forca Marvel</title>
+    <link rel="stylesheet" href="/style/style4.css">
+</head>
+<body>
+     </head>
+
+    <header>
+        <div class="logo-header">
+            <img src="img/the-avengers-logo-png_seeklogo-199629.png" alt="Avengers" style="background-color: red;border-radius: 30px ; height: 80px; left: auto ;">
+        </div>
+
+        <nav>
+            <a href="escolher jogo.html">Início</a>
+            <a href="selecao de personagens.html">Personagens</a>
+            <a href="escolher jogo.html">Jogos</a>
+        </nav>
+    </header>
+    <div id="container-geral">
+        <div id="central-forca">
+            <h1>Jogo da Forca</h1>
+            <h2 id="heroi-escolhido">Carregando Herói...</h2>
+
+            <div id="painel-imagem">
+                <img src="img-transparente/png1.png" id="imagem-jogo" alt="Forca do Thanos">
+            </div>
+
+            <div id="palavra-container"></div>
+
+            <div id="mensagens">
+                <p id="mensagem-texto"></p>
+                <button id="btn-reiniciar" onclick="reiniciarJogo()" style="display: none;">Jogar Novamente</button>
+            </div>
+        </div>
+
+        <div id="painel-teclado">
+            <h3>Escolha uma Letra</h3>
+            <div id="teclado-container"></div>
+            <a href="escolher jogo.html">
+                <button class="button-voltar">Voltar à Inicial</button>
+            </a>
+        </div>
+    </div>
+    <footer>
+        <div class="footer-content">
+            <p>© 2026 - Universo Marvel Games</p>
+            <p>Projeto desenvolvido por Gabriel.A Gabriel.S - SENAI</p>
+        </div>
+    </footer>
+
+    <script>
+        // Lista de palavras do jogo (todas em maiúsculo)
+        const bancoPalavras = ["AVENGERS", "THANOS", "WAKANDA", "VIBRANIUM", "MJOLNIR", "STRANGE", "INFINITY"];
+        let palavraEscolhida = "";
+        let letrasAcertadas = [];
+        let letrasErradas = [];
+        const maxErros = 6;
+
+        // Executa assim que a página carregar
+        document.addEventListener("DOMContentLoaded", function () {
+            // 1. Identificar o herói vindo do localStorage
+            const personagem = localStorage.getItem("personagem");
+            let emoji = "";
+
+            switch (personagem) {
+                case "Homem de Ferro": emoji = "🤖"; break;
+                case "Homem-Aranha": emoji = "🕷️"; break;
+                case "Hulk": emoji = "💚"; break;
+                case "Thor": emoji = "🔨"; break;
+                default: emoji = "👤"; 
+            }
+
+            const heroiElement = document.getElementById("heroi-escolhido");
+            if (heroiElement) {
+                heroiElement.innerText = `Herói: ${emoji} ${personagem || "Não selecionado"}`;
+            }
+
+            // 2. Iniciar a lógica da Forca
+            iniciarJogo();
+        });
+
+        function iniciarJogo() {
+            // Escolhe uma palavra aleatória
+            const index = Math.floor(Math.random() * bancoPalavras.length);
+            palavraEscolhida = bancoPalavras[index];
+
+            // Reseta os estados do jogo
+            letrasAcertadas = [];
+            letrasErradas = [];
+
+            // Limpa mensagens antigas
+            const msgTexto = document.getElementById("mensagem-texto");
+            msgTexto.innerText = "";
+            msgTexto.className = "";
+            document.getElementById("btn-reiniciar").style.display = "none";
+
+            // Volta a imagem para a primeira (png1.png - significa 0 erros)
+            document.getElementById("imagem-jogo").src = "img-transparente/png1.png";
+
+            exibirPalavra();
+            criarTeclado();
+        }
+
+        // Desenha os tracinhos (_) na tela
+        function exibirPalavra() {
+            const container = document.getElementById("palavra-container");
+            container.innerHTML = "";
+
+            for (let letra of palavraEscolhida) {
+                const span = document.createElement("span");
+                span.classList.add("letra-slot");
+
+                if (letrasAcertadas.includes(letra)) {
+                    span.innerText = letra;
+                } else {
+                    span.innerText = "_";
+                }
+                container.appendChild(span);
+            }
+        }
+
+        // Gera o teclado dinâmico de A a Z
+        function criarTeclado() {
+            const container = document.getElementById("teclado-container");
+            container.innerHTML = "";
+            const alfabeto = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+            for (let letra of alfabeto) {
+                const button = document.createElement("button");
+                button.innerText = letra;
+                button.id = `btn-${letra}`;
+                button.onclick = () => verificarChute(letra);
+                container.appendChild(button);
+            }
+        }
+
+        // Verifica o clique do jogador
+        function verificarChute(letraChutada) {
+            document.getElementById(`btn-${letraChutada}`).disabled = true;
+
+            if (palavraEscolhida.includes(letraChutada)) {
+                letrasAcertadas.push(letraChutada);
+                exibirPalavra();
+                verificarVitoria();
+            } else {
+                letrasErradas.push(letraChutada);
+                atualizarProgressoErro();
+            }
+        }
+
+        // CONTROLAR AS IMAGENS CORRETAMENTE CONFORME A SUA PASTA
+        function atualizarProgressoErro() {
+            const totalErros = letrasErradas.length;
+            
+            // Como totalErros começa em 1, somamos +1 para buscar a imagem certa (Ex: 1 erro = png2.png)
+            if (totalErros <= maxErros) {
+                document.getElementById("imagem-jogo").src = `img-transparente/png${totalErros + 1}.png`;
+            }
+
+            if (totalErros >= maxErros) {
+                fimDeJogo(false); // Fim de jogo por derrota
+            }
+        }
+
+        // Finaliza a partida (Vitória ou Derrota)
+        function fimDeJogo(venceu) {
+            const botoes = document.querySelectorAll("#teclado-container button");
+            botoes.forEach(btn => btn.disabled = true);
+
+            const msgElement = document.getElementById("mensagem-texto");
+            
+            if (venceu) {
+                msgElement.innerText = "Parabéns, você salvou o universo! 🎉";
+                msgElement.className = "msg-ganhou";
+            } else {
+                msgElement.innerText = "Thanos conseguiu todas as joias.";
+                msgElement.className = "msg-perdeu";
+                
+                letrasAcertadas = palavraEscolhida.split("");
+                exibirPalavra();
+            }
+
+            document.getElementById("btn-reiniciar").style.display = "inline-block";
+        }
+
+        function verificarVitoria() {
+            const palavraNaTela = document.getElementById("palavra-container").innerText.replace(/\s/g, '');
+            if (palavraNaTela === palavraEscolhida) {
+                fimDeJogo(true);
+            }
+        }
+
+        function reiniciarJogo() {
+            iniciarJogo();
+        }
+
+        function escolher(personagem) {
+            localStorage.setItem("personagem", personagem);
+            window.location.href = "escolher-jogo.html";
+        }
+    </script>
+</body>
+</html>

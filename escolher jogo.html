@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+
+    <!-- Configuração de caracteres e responsividade -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Título da página -->
+    <title>Universo Marvel Games</title>
+
+    <!-- Arquivo CSS externo -->
+    <link rel="stylesheet" href="style/style2.css">
+
+</head>
+<body>
+
+    <!-- ================= HEADER ================= -->
+    <header>
+
+        <!-- Logo dos Vingadores -->
+        <div class="logo-header">
+            <img src="img/the-avengers-logo-png_seeklogo-199629.png"
+                 alt="Avengers"
+                 style="background-color: red; border-radius: 30px;">
+        </div>
+
+        <!-- Menu de navegação -->
+        <nav>
+            <a href="#">Início</a>
+            <a href="selecao de personagens.html">Personagens</a>
+            <a href="#">Jogos</a>
+        </nav>
+
+    </header>
+
+    <!-- ================= CONTEÚDO PRINCIPAL ================= -->
+    <div class="conteudo">
+
+        <!-- Banner principal -->
+        <div class="banner">
+            <img src="img/UNIVERSO-CINEMATOGRAFICO-MARVEL.jpg" alt="Vingadores">
+        </div>
+
+        <!-- Área onde aparece o herói escolhido -->
+        <div class="personagem-container">
+
+            <div class="card2">
+
+                <!-- Aqui será exibido o personagem escolhido -->
+                <h2 id="heroi"></h2>
+
+                <h1>Escolha seu Herói</h1>
+
+                <!-- Botão para ir para a tela de seleção -->
+                <a href="selecao de personagens.html">
+                    <button>Escolher Personagem</button>
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- ================= JOGOS ================= -->
+        <div class="jogos-container">
+
+            <!-- Quiz Marvel -->
+            <div class="card1">
+                <h1>📝 Marvel Quiz</h1>
+
+                <a href="quiz.html">
+                    <button>Jogar</button>
+                </a>
+            </div>
+
+            <!-- Jogo da Velha -->
+            <div class="card1">
+                <h1>⭕ Jogo da Velha</h1>
+
+                <a href="jogo da velha.html">
+                    <button>Jogar</button>
+                </a>
+            </div>
+
+            <!-- Palavra Secreta -->
+            <div class="card1">
+                <h1>🔎 Palavra Secreta</h1>
+
+                <a href="jogo descubra palavras.html">
+                    <button>Jogar</button>
+                </a>
+            </div>
+
+            <!-- Jogo da Forca -->
+            <div class="card1">
+                <h1>🎯 Jogo da Forca</h1>
+
+                <a href="jogo.html">
+                    <button>Jogar</button>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer>
+
+        <div class="footer-content">
+
+            <!-- Direitos autorais -->
+            <p>© 2026 - Universo Marvel Games</p>
+
+            <!-- Nome dos desenvolvedores -->
+            <p>Projeto desenvolvido por Gabriel.A Gabriel.S - SENAI</p>
+
+        </div>
+
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+
+        // Recupera o personagem salvo no localStorage
+        let personagem = localStorage.getItem("personagem");
+
+        // Variáveis para armazenar emoji e cor
+        let emoji = "";
+        let cor = "";
+
+        // Verifica qual personagem foi escolhido
+        if (personagem === "Homem de Ferro") {
+
+            emoji = "🤖";
+            cor = "red";
+
+        }
+        else if (personagem === "Homem-Aranha") {
+
+            emoji = "🕷️";
+
+        }
+        else if (personagem === "Hulk") {
+
+            emoji = "💚";
+
+        }
+        else if (personagem === "Thor") {
+
+            emoji = "🔨";
+
+        }
+
+        // Executa quando a página terminar de carregar
+        document.addEventListener("DOMContentLoaded", function () {
+
+            // Mostra na tela o herói escolhido
+            document.getElementById("heroi").innerText =
+                "Herói escolhido: " + emoji + " " + personagem;
+
+        });
+
+        /*
+        ESTA LINHA ESTÁ INCOMPLETA E NÃO ESTÁ SENDO USADA.
+        PODE SER REMOVIDA PARA EVITAR ERROS.
+        */
+        // const corBorda = document.getElementById();
+
+
+
+        /*
+        Função responsável por salvar o personagem escolhido
+        e redirecionar para a página dos jogos.
+        */
+        function escolher(personagem) {
+
+            // Salva o personagem no navegador
+            localStorage.setItem("personagem", personagem);
+
+            // Abre a página de escolha de jogo
+            window.location.href = "ecoler jogo.html";
+
+        }
+
+    </script>
+
+</body>
+</html>

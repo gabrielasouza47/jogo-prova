@@ -1,0 +1,214 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* HEADER - Ajustado para ser responsivo */
+header {
+    width: 100%;
+    min-height: 90px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: rgba(0,0,0,.90);
+    border-bottom: 3px solid #ff0000;
+    box-shadow: 0 0 15px rgba(255,0,0,.5);
+}
+
+nav {
+    display: flex;
+    gap: 30px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #ff0000;
+    text-shadow: 0 0 15px red;
+}
+
+/* FOOTER - Ajustado para colar na base sem quebrar */
+footer {
+    width: 100%;
+    background: rgba(0,0,0,.95);
+    border-top: 4px solid #ff0000;
+    box-shadow: 0 -5px 20px rgba(255,0,0,.4);
+    padding: 30px 20px;
+    margin-top: auto; /* Empurra o footer sempre para o fim da página */
+}
+
+.footer-content {
+    text-align: center;
+}
+
+.footer-content p {
+    color: white;
+    margin: 5px 0;
+    font-size: 15px;
+}
+
+/* BODY - Controla o fluxo vertical de forma limpa */
+body {
+    background-color: rgb(107, 0, 0);
+    background-image: url('/img/the-avengers-logo-png_seeklogo-199629.png');
+    color: white;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 50%; 
+    background-attachment: fixed;
+    min-height: 100vh;
+    font-family: 'Segoe UI', Roboto, Helvetica, sans-serif;
+
+    display: flex;
+    flex-direction: column;   
+    align-items: center;      
+}
+
+/* CONTAINER PRINCIPAL DO CONTEÚDO (Centraliza os cards na tela) */
+.main-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+#card {
+    background-color: rgba(0, 0, 0, 0.6); 
+    width: 100%;
+    max-width: 300px; /* Evita que ele estique demais */
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px;
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.4);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px); 
+    color: white;
+    margin-bottom: 20px;
+}
+
+h1 {
+    margin-top: 10px;
+    font-size: 2rem;
+    text-align: center;
+    background-color: rgba(0, 0, 0, 0.459);
+    padding: 10px 20px;
+    border-radius: 30px;
+}
+
+#personagens {
+    display: flex;
+    justify-content: center; 
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+    width: 100%;            
+}
+
+.card {
+    background: rgba(0, 0, 0, 0.5); 
+    padding: 20px;
+    border-radius: 15px;
+    width: 200px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* Efeito opcional bem legal ao passar o mouse */
+}
+
+.card img {
+    width: 100%;
+    max-width: 150px;
+    height: 200px;
+    border-radius: 10px;
+    object-fit: cover; 
+    display: block;
+    margin: 0 auto 10px auto;
+}
+
+/* BOTÃO ÚNICO */
+button {
+    background-color: #111;
+    color: white;
+    border: 2px solid #ff0000;
+    padding: 12px 25px;
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    border-radius: 20px; 
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+button:hover {
+    background-color: #ff0000;
+    box-shadow: 0 0 15px #ff0000;
+    transform: scale(1.05); 
+}
+
+/* ==========================================================
+   REGRAS DE RESPONSIVIDADE (MEDIA QUERIES)
+   ========================================================== */
+
+@media (max-width: 768px) {
+    body {
+        background-size: 75%; /* Ajusta o tamanho da logo no fundo */
+    }
+
+    header {
+        flex-direction: column;
+        padding: 15px 20px;
+        gap: 15px;
+        text-align: center;
+    }
+
+    nav {
+        gap: 25px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        background-size: 90%;
+    }
+
+    .main-content {
+        padding: 20px 10px;
+    }
+
+    #personagens {
+        gap: 15px;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 260px; /* Em celulares muito pequenos, os cards ocupam melhor a largura */
+    }
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Descubra a Palavra</title>
+ <link rel="stylesheet" href="style/style3.css">
+</head>
+<body>
+  </head>
+
+    <header>
+        <div class="logo-header">
+            <img src="img/the-avengers-logo-png_seeklogo-199629.png" alt="Avengers" style="background-color: red;border-radius: 30px ; height: 80px; left: auto ;">
+        </div>
+
+        <nav>
+            <a href="escolher jogo.html">Início</a>
+            <a href="selecao de personagens.html">Personagens</a>
+            <a href="escolher jogo.html">Jogos</a>
+        </nav>
+    </header>
+  <br>
+    <h2 id="heroi"></h2>
+    <br>
+
+  <h1>Jogo: Descubra a Palavra</h1>
+
+  <!-- Jogador 1 -->
+  <input type="password" id="palavra" placeholder="Digite a palavra">
+  <input type="text" id="dica" placeholder="Digite a dica">
+  <button onclick="iniciarJogo()">Enviar</button>
+
+  <hr>
+
+  <p>Dica: <span id="mostrarDica"></span></p>
+  <p>Palavra: <span id="mostrarPalavra"></span></p>
+
+
+  <button onclick="chutarLetra()">Chutar letra</button>
+  <br><br><br><br><br>
+  <a href="escolher jogo.html">
+  <BUTton >Voltar</BUTton></a>
+ <br>
+ <footer>
+        <div class="footer-content">
+            <p>© 2026 - Universo Marvel Games</p>
+            <p>Projeto desenvolvido por Gabriel.A Gabriel.S - SENAI</p>
+        </div>
+    </footer>
+<body>
+  <script>
+
+    let palavraSecreta = "";
+    let palavraOculta = "";
+
+    function iniciarJogo() {
+
+      
+      palavraSecreta = document.getElementById("palavra").value;
+      let dica = document.getElementById("dica").value;
+
+      
+      palavraSecreta = palavraSecreta.toLowerCase();
+
+      
+      palavraOculta = "*".repeat(palavraSecreta.length);
+
+      
+      document.getElementById("mostrarDica").innerText = dica;
+
+      
+      document.getElementById("mostrarPalavra").innerText = palavraOculta;
+    }
+
+    function chutarLetra() {
+
+      
+      let letra = prompt("Digite uma letra:");
+
+      
+      letra = letra.toLowerCase();
+
+     
+      let novaPalavra = "";
+
+      for (let i = 0; i < palavraSecreta.length; i++) {
+
+        if (palavraSecreta[i] === letra) {
+          novaPalavra += letra;
+        } else {
+          novaPalavra += palavraOculta[i];
+        }
+
+      }
+
+      palavraOculta = novaPalavra;
+
+      
+      document.getElementById("mostrarPalavra").innerText = palavraOculta;
+
+      
+      if (palavraOculta === palavraSecreta) {
+        alert("Parabéns! Você acertou a palavra!");
+      }
+    }
+
+  </script>
+    <script>
+         let personagem = localStorage.getItem("personagem");
+
+let emoji = "";
+
+if (personagem === "Homem de Ferro") {
+    emoji = "🤖";
+} 
+else if (personagem === "Homem-Aranha") {
+    emoji = "🕷️";
+} 
+else if (personagem === "Hulk") {
+    emoji = "💚";
+}else if (personagem === "Thor"){
+    emoji = "🔨"
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("heroi").innerText =
+    "Herói escolhido: " + emoji + " " + personagem;
+});
+
+function escolher(personagem){
+    localStorage.setItem("personagem", personagem);
+    window.location.href = "ecoler jogo.html";
+}
+
+
+    </script>
+</body>
+</html>
